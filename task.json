@@ -1,0 +1,26 @@
+{
+  "id": "0c8e4f6c-0d2f-4e3a-9bf0-0e2f9d9b7c11",
+  "name": "BranchCleaner",
+  "friendlyName": "Branch Cleaner",
+  "description": "Remove branches antigas por idade/padrão",
+  "helpMarkDown": "DRY-RUN por padrão. Habilite OAuth token no Job.",
+  "category": "Utility",
+  "author": "SeuNome/Org",
+  "version": { "Major": 1, "Minor": 0, "Patch": 0 },
+  "instanceNameFormat": "Branch Cleaner",
+  "inputs": [
+    { "name": "organizationUrl", "type": "string", "label": "Organization URL", "required": true },
+    { "name": "project", "type": "string", "label": "Project", "required": true },
+    { "name": "repository", "type": "string", "label": "Repository name or ID", "required": true },
+    { "name": "monthsThreshold", "type": "string", "label": "Meses sem commit", "defaultValue": "6", "required": true },
+    { "name": "includePatterns", "type": "multiLine", "label": "Incluir (regex por linha)", "required": false },
+    { "name": "excludePatterns", "type": "multiLine", "label": "Excluir (regex por linha)", "required": false },
+    { "name": "protectBranches", "type": "multiLine", "label": "Proteger (regex por linha)", "required": false, "defaultValue": "main\nmaster\nrelease/.+\nhotfix/.+" },
+    { "name": "skipBranchesWithOpenPR", "type": "boolean", "label": "Não apagar se houver PR aberto", "defaultValue": "true", "required": true },
+    { "name": "dryRun", "type": "boolean", "label": "Dry-run (não deletar)", "defaultValue": "true", "required": true },
+    { "name": "authType", "type": "pickList", "label": "Autenticação", "required": true,
+      "options": { "SystemAccessToken": "System.AccessToken", "PAT": "Personal Access Token" }, "defaultValue": "SystemAccessToken" },
+    { "name": "pat", "type": "string", "label": "PAT (se auth=PAT)", "required": false }
+  ],
+  "execution": { "Node20": { "target": "src/task/main.js" } }
+}

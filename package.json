@@ -1,0 +1,20 @@
+{
+  "name": "azure-devops-branch-cleaner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Task do Azure DevOps para limpar branches antigas",
+  "main": "src/task/main.js",
+  "scripts": {
+    "build": "node -e \"console.log('JS puro: nada para compilar')\"",
+    "pack": "tfx extension create --manifest-globs vss-extension.json",
+    "publish": "tfx extension publish --manifest-globs vss-extension.json --publisher YOUR_PUBLISHER --token %ADO_MARKETPLACE_PAT%",
+    "lint": "echo \"(opcional)\""
+  },
+  "dependencies": {
+    "azure-pipelines-task-lib": "^4.0.0",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "tfx-cli": "^0.12.0"
+  }
+}

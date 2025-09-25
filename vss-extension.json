@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "branch-cleaner",
+  "publisher": "cristianojsantos",
+  "version": "1.0.0",
+  "name": "Branch Cleaner",
+  "description": "Task para limpeza automatizada de branches antigas.",
+  "public": false,
+  "categories": [ "Build and release" ],
+  "targets": [ { "id": "Microsoft.VisualStudio.Services" } ],
+  "files": [
+    { "path": "src/task", "addressable": true },
+    { "path": "task.json", "addressable": true }
+  ],
+  "contributions": [
+    {
+      "id": "branch-cleaner-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": [ "ms.vss-distributed-task.tasks" ],
+      "properties": { "name": "task.json" }
+    }
+  ]
+}
