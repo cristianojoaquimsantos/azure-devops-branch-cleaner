@@ -5,7 +5,7 @@
   "description": "Remove branches antigas por idade/padrão",
   "helpMarkDown": "DRY-RUN por padrão. Habilite OAuth token no Job.",
   "category": "Utility",
-  "author": "SeuNome/Org",
+  "author": "Cristiano Joaquim",
   "version": { "Major": 1, "Minor": 0, "Patch": 0 },
   "instanceNameFormat": "Branch Cleaner",
   "inputs": [

@@ -6,18 +6,17 @@
   "name": "Branch Cleaner",
   "description": "Task para limpeza automatizada de branches antigas.",
   "public": false,
-  "categories": [ "Build and release" ],
+  "categories": [ "Azure Pipelines", "Azure Repos" ],
   "targets": [ { "id": "Microsoft.VisualStudio.Services" } ],
   "files": [
-    { "path": "src/task", "addressable": true },
-    { "path": "task.json", "addressable": true }
+    { "path": "src/task", "addressable": true }
   ],
   "contributions": [
     {
       "id": "branch-cleaner-task",
       "type": "ms.vss-distributed-task.task",
       "targets": [ "ms.vss-distributed-task.tasks" ],
-      "properties": { "name": "task.json" }
+      "properties": { "name": "src/task/task.json" }
     }
   ]
 }
